@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Rain Filmes</title>
+
+  <!-- FAVICON -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="favicon.png"
+  >
+
+  <!-- CSS -->
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+</head>
+
+<body>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+  <header>
+
+    <!-- LOGO -->
+    <div class="logo">
+
+      <img
+        src="logo.png"
+        alt="Rain Filmes"
+      >
+
+      <span>
+
+        RAIN FILMES
+
+      </span>
+
+    </div>
+
+    <!-- USER -->
+    <div class="user-area">
+
+      <!-- LOGIN -->
+      <button
+        class="login-btn"
+        id="loginButton"
+        onclick="abrirLogin()"
+      >
+
+        Entrar
+
+      </button>
+
+      <!-- MENU USER -->
+      <div
+        class="menu-user"
+        id="menuUser"
+        style="display:none;"
+      >
+
+        <button
+          class="menu-btn"
+          onclick="toggleMenu()"
+        >
+
+          ☰
+
+        </button>
+
+        <div
+          class="dropdown-user"
+          id="dropdownUser"
+        >
+
+          <p id="userEmail">
+
+            usuario@email.com
+
+          </p>
+
+          <button onclick="logout()">
+
+            Sair da Conta
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section class="hero">
+
+    <!-- OVERLAY -->
+    <div class="overlay"></div>
+
+    <!-- CONTEÚDO -->
+    <div class="hero-content">
+
+      <!-- LOGO HERO -->
+      <img
+        src="logo.png"
+        class="hero-logo"
+        alt="Rain Filmes"
+      >
+
+      <!-- TITULO -->
+      <h1 class="rain-logo">
+
+        
+
+      </h1>
+
+      <!-- SLOGAN -->
+      <p class="slogan">
+
+        Cada play é uma emoção.
+
+      </p>
+
+      <!-- TEXTO -->
+      <p class="sub-text">
+
+        Filmes • Séries • Streaming • Comunidade
+
+      </p>
+
+      <!-- BOTÃO -->
+      <button onclick="scrollFilmes()">
+
+        🎬 Explorar Filmes
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- =========================
+       CATEGORIAS
+  ========================== -->
+
+  <div class="categorias">
+
+    <button onclick="filtrarCategoria('todos')">
+
+      Todos
+
+    </button>
+
+    <button onclick="filtrarCategoria('acao')">
+
+      Ação
+
+    </button>
+
+    <button onclick="filtrarCategoria('terror')">
+
+      Terror
+
+    </button>
+
+    <button onclick="filtrarCategoria('ficcao')">
+
+      Ficção
+
+    </button>
+
+    <button onclick="filtrarCategoria('aventura')">
+
+      Aventura
+
+    </button>
+
+  </div>
+
+  <!-- =========================
+       BUSCA
+  ========================== -->
+
+  <div class="search-box">
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="🔍 Buscar filmes..."
+    >
+
+    <button onclick="aplicarFiltros()">
+
+      🔍
+
+    </button>
+
+  </div>
+
+  <!-- =========================
+       ADMIN
+  ========================== -->
+
+  <section
+    class="admin"
+    id="adminPanel"
+    style="display:none;"
+  >
+
+    <h2>
+
+      🎬 Painel Admin
+
+    </h2>
+
+    <input
+      type="text"
+      id="adminTitulo"
+      placeholder="Nome do filme"
+    >
+
+    <input
+      type="text"
+      id="adminDescricao"
+      placeholder="Descrição"
+    >
+
+    <input
+      type="text"
+      id="adminCategoria"
+      placeholder="Categoria"
+    >
+
+    <label>
+
+      🖼 Capa do filme
+
+    </label>
+
+    <input
+      type="file"
+      id="adminCapaFile"
+      accept="image/*"
+    >
+
+    <label>
+
+      🎥 Vídeo do filme
+
+    </label>
+
+    <input
+      type="file"
+      id="adminVideoFile"
+      accept="video/mp4"
+    >
+
+    <button onclick="adicionarFilme()">
+
+      ➕ Adicionar Filme
+
+    </button>
+
+    <button onclick="modoExcluir()">
+
+      🗑 Modo Excluir Filmes
+
+    </button>
+
+  </section>
+
+  <!-- =========================
+       FILMES
+  ========================== -->
+
+  <section
+    class="filmes"
+    id="filmes"
+  >
+
+  </section>
+
+  <!-- =========================
+       PLAYER
+  ========================== -->
+
+  <div
+    id="cinemaModal"
+    class="cinema-modal"
+  >
+
+    <div class="cinema-content">
+
+      <button
+        class="fechar-cinema"
+        onclick="fecharCinema()"
+      >
+
+        ✖
+
+      </button>
+
+      <video
+        id="cinemaPlayer"
+        controls
+      >
+
+      </video>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       CHAT
+  ========================== -->
+
+  <section class="chat-box">
+
+    <h2>
+
+      💬 Chat Global
+
+    </h2>
+
+    <div id="mensagens"></div>
+
+    <div class="enviar">
+
+      <input
+        type="text"
+        id="texto"
+        placeholder="Digite sua mensagem..."
+      >
+
+      <button onclick="enviarMensagem()">
+
+        Enviar
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- =========================
+       LOGIN
+  ========================== -->
+
+  <div
+    class="login-modal"
+    id="loginModal"
+  >
+
+    <div class="login-content">
+
+      <!-- LOGIN -->
+      <div id="loginBox">
+
+        <h2>
+
+          Entrar
+
+        </h2>
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Seu email"
+        >
+
+        <input
+          type="password"
+          id="senha"
+          placeholder="Sua senha"
+        >
+
+        <button onclick="fazerLogin()">
+
+          Entrar
+
+        </button>
+
+        <p class="trocar-form">
+
+          Não tem conta?
+
+          <span onclick="mostrarCriarConta()">
+
+            Criar Conta
+
+          </span>
+
+        </p>
+
+      </div>
+
+      <!-- CADASTRO -->
+      <div
+        id="registerBox"
+        style="display:none;"
+      >
+
+        <h2>
+
+          Criar Conta
+
+        </h2>
+
+        <input
+          type="email"
+          id="emailCadastro"
+          placeholder="Seu email"
+        >
+
+        <input
+          type="password"
+          id="senhaCadastro"
+          placeholder="Sua senha"
+        >
+
+        <button onclick="criarConta()">
+
+          Criar Conta
+
+        </button>
+
+        <p class="trocar-form">
+
+          Já possui conta?
+
+          <span onclick="mostrarLogin()">
+
+            Entrar
+
+          </span>
+
+        </p>
+
+      </div>
+
+      <!-- FECHAR -->
+      <button
+        class="fechar"
+        onclick="fecharLogin()"
+      >
+
+        Fechar
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       SUPABASE
+  ========================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- =========================
+       JS
+  ========================== -->
+
+  <script src="novo.js"></script>
+
+</body>
+</html>

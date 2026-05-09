@@ -1,0 +1,872 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#050505;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:18px 35px;
+
+  background:rgba(0,0,0,0.75);
+
+  backdrop-filter:blur(10px);
+
+  z-index:9999;
+
+  border-bottom:
+  1px solid rgba(255,255,255,0.05);
+}
+
+/* LOGO */
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo img{
+  width:60px;
+  height:60px;
+  object-fit:contain;
+
+  filter:
+  drop-shadow(
+    0 0 10px rgba(255,0,0,0.5)
+  );
+}
+
+.logo span{
+  font-size:28px;
+  font-weight:bold;
+
+  color:white;
+
+  letter-spacing:2px;
+
+  text-shadow:
+  0 0 15px rgba(199, 195, 195, 0.5);
+}
+
+/* =========================
+   USER AREA
+========================= */
+
+.user-area{
+  display:flex;
+  align-items:center;
+}
+
+.login-btn{
+  background:#ff0000;
+  color:white;
+
+  border:none;
+
+  padding:12px 20px;
+
+  border-radius:10px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  transition:0.3s;
+}
+
+.login-btn:hover{
+  transform:scale(1.05);
+}
+
+/* MENU USER */
+
+.menu-user{
+  position:relative;
+}
+
+.menu-btn{
+  width:50px;
+  height:50px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#141414;
+  color:white;
+
+  font-size:20px;
+
+  cursor:pointer;
+}
+
+.dropdown-user{
+  position:absolute;
+
+  top:65px;
+  right:0;
+
+  width:260px;
+
+  background:#111;
+
+  border-radius:15px;
+
+  padding:20px;
+
+  display:none;
+  flex-direction:column;
+
+  gap:15px;
+
+  border:
+  1px solid rgba(255,255,255,0.05);
+
+  box-shadow:
+  0 0 20px rgba(0,0,0,0.5);
+}
+
+.dropdown-user p{
+  color:#ccc;
+  word-break:break-word;
+}
+
+.dropdown-user button{
+  background:#ff0000;
+  color:white;
+
+  border:none;
+
+  padding:12px;
+
+  border-radius:10px;
+
+  cursor:pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  position:relative;
+
+  width:100%;
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+
+  background:
+  
+  url('cinema-bg.jpg');
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.2),
+    rgba(0,0,0,0.92)
+  );
+
+  z-index:1;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+  position:relative;
+
+  z-index:5;
+
+  text-align:center;
+
+  padding:20px;
+
+  animation:fadeHero 1.5s;
+}
+
+/* HERO LOGO */
+
+.hero-logo{
+  width:340px;
+  max-width:90%;
+
+  margin-bottom:20px;
+
+  filter:
+  drop-shadow(
+    0 0 25px rgba(255,0,0,0.6)
+  );
+
+  animation:logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-8px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+/* TITULO */
+
+.rain-logo{
+  font-size:70px;
+
+  font-weight:bold;
+
+  letter-spacing:5px;
+
+  margin-bottom:15px;
+
+  color:white;
+
+  text-shadow:
+  0 0 20px rgba(255,0,0,0.5),
+  0 0 40px rgba(255,0,0,0.3);
+
+  animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+
+  from{
+    text-shadow:
+    0 0 15px rgba(255,0,0,0.4),
+    0 0 30px rgba(255,0,0,0.2);
+  }
+
+  to{
+    text-shadow:
+    0 0 30px rgba(255,0,0,1),
+    0 0 60px rgba(255,0,0,0.6);
+  }
+
+}
+
+/* TEXTOS */
+
+.slogan{
+  font-size:28px;
+
+  margin-bottom:10px;
+
+  color:white;
+}
+
+.sub-text{
+  color:#ccc;
+
+  font-size:18px;
+
+  margin-bottom:35px;
+}
+
+/* BOTÃO */
+
+.hero-content button{
+  background:#ff0000;
+  color:white;
+
+  border:none;
+
+  padding:16px 34px;
+
+  border-radius:14px;
+
+  font-size:18px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  transition:0.3s;
+
+  box-shadow:
+  0 0 20px rgba(255,0,0,0.5);
+}
+
+.hero-content button:hover{
+  transform:scale(1.05);
+
+  box-shadow:
+  0 0 40px rgba(255,0,0,0.9);
+}
+
+@keyframes fadeHero{
+
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* =========================
+   CATEGORIAS
+========================= */
+
+.categorias{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+
+  gap:12px;
+
+  margin:35px 20px;
+}
+
+.categorias button{
+  background:#111;
+  color:white;
+
+  border:
+  1px solid rgba(255,255,255,0.05);
+
+  padding:12px 20px;
+
+  border-radius:30px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  transition:0.3s;
+}
+
+.categorias button:hover{
+  background:#ff0000;
+
+  transform:scale(1.05);
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box{
+  display:flex;
+  justify-content:center;
+
+  gap:10px;
+
+  margin:20px;
+}
+
+.search-box input{
+  width:420px;
+
+  background:#111;
+  color:white;
+
+  border:none;
+
+  padding:15px 20px;
+
+  border-radius:30px;
+
+  outline:none;
+}
+
+.search-box button{
+  width:55px;
+  height:55px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#ff0000;
+  color:white;
+
+  cursor:pointer;
+
+  font-size:18px;
+}
+
+/* =========================
+   ADMIN
+========================= */
+
+.admin{
+  width:95%;
+  max-width:700px;
+
+  margin:40px auto;
+
+  background:#101010;
+
+  padding:30px;
+
+  border-radius:20px;
+
+  border:
+  1px solid rgba(255,255,255,0.05);
+}
+
+.admin h2{
+  margin-bottom:20px;
+}
+
+.admin input{
+  width:100%;
+
+  background:#181818;
+  color:white;
+
+  border:none;
+
+  padding:15px;
+
+  border-radius:12px;
+
+  margin-bottom:15px;
+}
+
+.admin label{
+  display:block;
+
+  margin-bottom:10px;
+
+  color:#ccc;
+}
+
+.admin button{
+  width:100%;
+
+  background:#ff0000;
+  color:white;
+
+  border:none;
+
+  padding:15px;
+
+  border-radius:12px;
+
+  margin-top:10px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+}
+
+/* =========================
+   FILMES
+========================= */
+
+.filmes{
+  width:95%;
+
+  margin:50px auto;
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(260px,1fr));
+
+  gap:25px;
+}
+
+/* CARD */
+
+.card{
+  background:#111;
+
+  border-radius:18px;
+
+  overflow:hidden;
+
+  transition:0.3s;
+
+  border:
+  1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+
+  box-shadow:
+  0 0 30px rgba(255,0,0,0.25);
+}
+
+.card img{
+  width:100%;
+  height:380px;
+
+  object-fit:cover;
+}
+
+.info{
+  padding:18px;
+}
+
+.info h3{
+  margin-bottom:10px;
+
+  font-size:22px;
+}
+
+.info p{
+  color:#bbb;
+
+  margin-bottom:15px;
+}
+
+/* BOTÕES */
+
+.btn-assistir,
+.btn-excluir{
+  width:100%;
+
+  border:none;
+
+  padding:14px;
+
+  border-radius:10px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  transition:0.3s;
+}
+
+.btn-assistir{
+  background:#ff0000;
+  color:white;
+}
+
+.btn-assistir:hover{
+  background:#ff2222;
+}
+
+.btn-excluir{
+  margin-top:10px;
+
+  background:#3a0000;
+  color:white;
+}
+
+/* =========================
+   PLAYER
+========================= */
+
+.cinema-modal{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,0.95);
+
+  display:none;
+  justify-content:center;
+  align-items:center;
+
+  z-index:99999;
+}
+
+.cinema-content{
+  width:90%;
+  height:90%;
+
+  position:relative;
+}
+
+.cinema-content video{
+  width:100%;
+  height:100%;
+
+  border-radius:15px;
+
+  background:black;
+}
+
+.fechar-cinema{
+  position:absolute;
+
+  top:-50px;
+  right:0;
+
+  width:45px;
+  height:45px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#ff0000;
+  color:white;
+
+  cursor:pointer;
+}
+
+/* =========================
+   CHAT
+========================= */
+
+.chat-box{
+  width:95%;
+  max-width:900px;
+
+  margin:70px auto;
+
+  background:#101010;
+
+  border-radius:20px;
+
+  padding:25px;
+}
+
+.chat-box h2{
+  margin-bottom:20px;
+}
+
+#mensagens{
+  height:350px;
+
+  overflow-y:auto;
+
+  background:#080808;
+
+  border-radius:15px;
+
+  padding:15px;
+
+  margin-bottom:20px;
+}
+
+.msg{
+  background:#181818;
+
+  padding:14px;
+
+  border-radius:12px;
+
+  margin-bottom:12px;
+}
+
+.msg strong{
+  color:#ff4444;
+}
+
+.enviar{
+  display:flex;
+  gap:10px;
+}
+
+.enviar input{
+  flex:1;
+
+  background:#181818;
+  color:white;
+
+  border:none;
+
+  padding:15px;
+
+  border-radius:12px;
+}
+
+.enviar button{
+  background:#ff0000;
+  color:white;
+
+  border:none;
+
+  padding:15px 20px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+.login-modal{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,0.85);
+
+  display:none;
+  justify-content:center;
+  align-items:center;
+
+  z-index:99999;
+}
+
+.login-content{
+  width:95%;
+  max-width:420px;
+
+  background:#111;
+
+  padding:35px;
+
+  border-radius:20px;
+}
+
+.login-content h2{
+  margin-bottom:20px;
+}
+
+.login-content input{
+  width:100%;
+
+  background:#181818;
+  color:white;
+
+  border:none;
+
+  padding:15px;
+
+  border-radius:12px;
+
+  margin-bottom:15px;
+}
+
+.login-content button{
+  width:100%;
+
+  background:#ff0000;
+  color:white;
+
+  border:none;
+
+  padding:15px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  margin-top:10px;
+}
+
+.trocar-form{
+  text-align:center;
+
+  margin-top:18px;
+
+  color:#ccc;
+}
+
+.trocar-form span{
+  color:#ff0000;
+
+  cursor:pointer;
+
+  font-weight:bold;
+}
+
+.fechar{
+  background:#2a2a2a !important;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#ff0000;
+  border-radius:20px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+  .hero-logo{
+    width:220px;
+  }
+
+  .rain-logo{
+    font-size:42px;
+  }
+
+  .slogan{
+    font-size:20px;
+  }
+
+  .sub-text{
+    font-size:15px;
+  }
+
+  .search-box{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .search-box input{
+    width:90%;
+  }
+
+  .filmes{
+    grid-template-columns:1fr;
+  }
+
+  .logo span{
+    display:none;
+  }
+
+}
